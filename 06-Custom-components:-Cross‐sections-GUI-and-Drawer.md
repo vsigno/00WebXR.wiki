@@ -240,7 +240,7 @@ To add the GUI we are going to use the HTML elements [section](https://www.w3sch
       <input
         oninput="handleRange(this)"
         type="range"
-        min="-25"
+        min="-5"
         max="25"
         value="0"
         step="0.1"
@@ -289,6 +289,7 @@ function handleRange(detail) {
     else{
         //...else X or Z, set min dist of the plane to -25
         document.getElementById("myRange").min="-25"}
+}
 ```
 
 ![GUI working Cross Section](https://github.com/vsigno/00WebXR/blob/main/assets/img/ws01-03.jpg)
