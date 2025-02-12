@@ -12,7 +12,7 @@ A custom component can be used to interact with the scene using the mouse cursor
   cursor="rayOrigin: mouse"
   raycaster="objects: .collidable">
 ```
-And add a `class="collidable"` to the _imreddSensors_ entity
+And add a `class="collidable"` to the _imreddSensors_ and the _imreddSurfaces_ entities
 
 ```html
 <a-entity
