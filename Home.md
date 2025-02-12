@@ -5,7 +5,7 @@ tags: AFrame, ThreeJS, WebXR, Digital Twin, HTML, JavaScript, 2024-2025
 status: Published
 authors: Valerio Signorelli -->
 
-## WebXR for Data Visualisation
+# WebXR for Data Visualisation
 
 ### This workshop will show you how to:
 
