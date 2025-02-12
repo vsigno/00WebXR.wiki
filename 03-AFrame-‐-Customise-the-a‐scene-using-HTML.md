@@ -110,7 +110,7 @@ More complex geometries can be added to the scene using [GLTF model](https://www
     colorManagement: true;
     logarithmicDepthBuffer:true;
     physicallyCorrectLights: true;">
-</a-scene>
+
 ```
 
 ![3D model](https://github.com/vsigno/00WebXR/blob/main/assets/img/ws01-00.jpg)
