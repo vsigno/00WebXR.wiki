@@ -192,3 +192,103 @@ Our placeholder and the rest of the page will look like this
 
 
 ![Open Drawer](https://github.com/vsigno/00WebXR/blob/main/assets/img/aframe06b.jpg)
+
+### Cross Section UI
+
+To add the GUI we are going to use the HTML elements [section](https://www.w3schools.com/tags/tag_section.asp) and [fieldset](https://www.w3schools.com/tags/tag_fieldset.asp) as below, outside the `a-scene` tag:
+
+```html
+<div id="dom-overlay">
+  <section
+    style="
+      display: inline-flex;
+      color: #333333;
+      background-color: #33beff;
+      border-radius: 0.5em;
+      padding: 0.5em;
+      margin: 0;"
+    id="gui"
+  >
+    <fieldset style="border-radius: 1em">
+      <legend>Axis:</legend>
+      <input
+        onclick="handleRadioAxis(this)"
+        type="radio"
+        id="axis-x"
+        name="axis"
+        value="1 0 0"
+      /><label for="axis-x"> X </label>
+      <input
+        onclick="handleRadioAxis(this)"
+        type="radio"
+        id="axis-y"
+        name="axis"
+        value="0 -1 0"
+        checked
+      /><label for="axis-y"> Y </label>
+      <input
+        onclick="handleRadioAxis(this)"
+        type="radio"
+        id="axis-z"
+        name="axis"
+        value="0 0 1"
+      /><label for="axis-z"> Z</label>
+    </fieldset>
+
+    <fieldset style="border-radius: 1em">
+      <legend>Cross section:</legend>
+      <input
+        oninput="handleRange(this)"
+        type="range"
+        min="-25"
+        max="25"
+        value="0"
+        step="0.1"
+        id="myRange"
+        style="background-color: transparent"
+      />
+    </fieldset>
+  </section>
+</div>
+```
+
+Finally, using the id `dom-overlay`, we can add the GUI over the WebGL context by adding at the `a-scene` the following `webxr` component
+
+```html
+<a-scene 
+  xr-mode-ui="enabled:false" 
+  renderer="antialias: true;
+            colorManagement: true;
+            physicallyCorrectLights: true;
+            logarithmicDepthBuffer: true;" 
+  webxr="overlayElement:#dom-overlay;">
+```
+
+![GUI Cross Section](https://github.com/vsigno/00WebXR/blob/main/assets/img/ws01-02.jpg)
+
+The GUI is in place, but the radio buttons and the slider are not yet working as the functions `onclick` and `onchange` need to be defined.
+In the `custom-components.js`, after the AFrame component, we add the two following functions
+
+```js
+//Cross Section position
+function handleRange(detail) {
+  localPlaneConstant = parseFloat(detail.value); //Range return a string, but we need a float
+  localPlane.constant = localPlaneConstant;
+}
+
+//X Y Z Axis
+ function handleRadioAxis(detail) {
+    console.log(detail.value);
+    const normal = detail.value.split(" "); //We need the value as Array[x,y,z]. RadioButton return strings Z="0 0 1"; Y="0 1 0"; X="1 0 0". The JS `split` method transforms a string in Array using the blank space as divider
+    const vector3 = new THREE.Vector3().fromArray(normal);
+    localPlane.set(vector3, localPlaneConstant);
+    if(detail.value=="0 -1 0"){
+        //If plan is Y, set min dist of the plane to -5
+        document.getElementById("myRange").min="-5"
+    }
+    else{
+        //...else X or Z, set min dist of the plane to -25
+        document.getElementById("myRange").min="-25"}
+```
+
+![GUI working Cross Section](https://github.com/vsigno/00WebXR/blob/main/assets/img/ws01-03.jpg)
