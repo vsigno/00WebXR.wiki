@@ -2,7 +2,7 @@
 
 Create a new `index.html`
 
-```HTML
+```html
 <!DOCTYPE html>
 <html>
   <head>
