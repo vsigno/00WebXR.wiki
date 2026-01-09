@@ -40,7 +40,7 @@ To control the FOV (field of view) and height of the point of view we need to de
 - Just before the end of the AFrame `a-scene` add a `a-camera`
 - add the components
   - `fov=60`
-  - `position="0 2 0`
+  - `position="0 2 0"`
 
 ```HTML
 <!-- ... -->
