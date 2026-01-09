@@ -3,8 +3,8 @@ The current camera does not allow us to explore the models properly, however, mo
 - add the script after the _AFrame_ library
 
 ```html
-  <!--AFrame version 1.6.0-->
-  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <!--AFrame version 1.7.0-->
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
   <!--Orbit Control-->
   <script src="https://unpkg.com/aframe-orbit-controls@1.3.2/dist/aframe-orbit-controls.min.js"></script>
 ```
