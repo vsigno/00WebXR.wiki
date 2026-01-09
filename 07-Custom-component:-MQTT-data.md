@@ -4,8 +4,8 @@ To start, add the _MQTT.js_ script in the head of the _index.html_
 
 ```html
 <head>
-<!--AFrame version 1.6.0-->
-  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<!--AFrame version 1.7.0-->
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
 <!--Orbit Control-->
   <script src="https://unpkg.com/aframe-orbit-controls@1.3.2/dist/aframe-orbit-controls.min.js"></script>
 <!--MQTT.js 4.3.7-->
