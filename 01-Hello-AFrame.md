@@ -38,6 +38,6 @@ An `a-entity` by itself does not display anything. It is just a placeholder, a _
 
 For example, the primitive `a-box` can be written also as `a-entity geometry="primitive: box"`.
 
-In addition to the standard console, it is possible to access an additional debug interface by pressing `Ctrl+Shift+Alt+i` (`Ctrl+Shift+Option+i on MacOs`). This custom interface can be used to control the scene, however, to save the values and update the code the external add-on [aframe-watcher](https://github.com/supermedium/aframe-watcher) is needed.
+In addition to the standard console, it is possible to access an additional debug interface by pressing `Ctrl+Alt+i` (`Ctrl+Option+i on MacOs`). This custom interface can be used to control the scene, however, to save the values and update the code the external add-on [aframe-watcher](https://github.com/supermedium/aframe-watcher) is needed.
 
 ![Console Aframe](https://github.com/vsigno/00WebXR/blob/main/assets/img/aframe00b.jpg)
