@@ -6,8 +6,8 @@ Create a new `index.html`
 <!DOCTYPE html>
 <html>
   <head>
-  <!--AFrame version 1.6.0-->
-  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <!--AFrame version 1.7.0-->
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
   </head>
     <body>
     <a-scene>
