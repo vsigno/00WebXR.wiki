@@ -49,6 +49,7 @@ It is also possible to import external assets, like images and digital models. A
 More complex geometries can be added to the scene using [GLTF model](https://www.khronos.org/gltf/)
 
 - remove the `sky` image and set the `a-sky` to a solid colour
+- update teh `camera` using a _fly mode_ `wasd-controls="fly: true"`
 - Load the three _GLB_ models, `IMREDD_Draco.glb`, `IMREDD_Surfaces.glb` and `IMREDD_Sensors.glb`, to a folder of the project (e.g. `./resources/models/`), and add them to the [Asset Management System](https://aframe.io/docs/1.6.0/core/asset-management-system.html) `a-asset`
 
 ```html
