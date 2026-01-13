@@ -89,7 +89,6 @@ Finally, we can add the component _mqtt_ to the `a-scene` by also adding the rad
   xr-mode-ui="enabled:false" 
   renderer="antialias: true;
             colorManagement: true;
-            physicallyCorrectLights: true;
             logarithmicDepthBuffer:true;" 
   webxr="overlayElement:#dom-overlay;"
   mqtt="inputConnect:#mqtt-connect;inputDisconnect:#mqtt-disconnect">
