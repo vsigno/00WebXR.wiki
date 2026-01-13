@@ -97,31 +97,64 @@ Finally, we can add the component _mqtt_ to the `a-scene` by also adding the rad
 Once the address of the broker and the topic to subscribe to are defined, we can test the connection and observe the received message logs in the console.
 The received data can be utilized to control the model itself. In this case, we will use the data to change the colour of the floor in various rooms based on the level of CO2.
 
-In the `custom-componet.js`, modify the _mqtt_ by adding a new function `co2Sense` after the `stopMqtt` and, in the `startMqtt`, a call to the function `co2Sense`
+In the `custom-componet.js`, we need to modify the _mqtt_ by adding a new function `co2Sense` after the `stopMqtt`. We are going also to change the `startMqtt` in this case as the name of the sensors and the name of the rooms are not the same so we will map them using a `key,value` dictionary
 
 ```js
 [more code]
 
 startMqtt: function (client) {
-    client.subscribe("TOPIC-SUBSCRIBE");
-  
-    client.on("message", (topic, message) => {
-        //Called each time a message is received
+    client.subscribe("TOPIC/TO/SUBSCRIBE/#"); //use # to the root of the topic
+
+//Let's find the model of the surfaces
+let modelElement = document.querySelector("#_imreddSurfaces");
+
+//create an array with all the rooms/surfaces
+let rooms = modelElement.object3D.children[0].children;
+
+//for each room, if the name start with suf_ create a new name (to match the MQTT data)
+//ideally the MQTT message and the name of the room will match
+
+let roomCounter = 1;
+let dictRooms=new Map(); //create a Map key value for the rooms 
+
+rooms.forEach((room) => {
+  if (room.name.startsWith("suf_")) {
+    let paddedCounter = String(roomCounter).padStart(2, '0'); // ensures to format with 2 digits
+    let roomKey = `room_sensor_${paddedCounter}`; //this is the name of the sensor in the MQTT topic
+    dictRooms.set(roomKey,room) //add an entry in the dictionary
+    roomCounter++}}) //plus 1 for the counter
+
+//console.log(dictRooms);
+
+  client.on("message", (topic, message) => {
+      //Called each time a message is received
       console.log("Received message:", topic, message.toString());
-      if (topic.includes("TOPIC-SUBSCRIBE")) {
-          this.co2Sense(message);
+       if (topic.includes("personal/ucfnvsi/dabo/room")) {
+          this.co2Sense(topic,message,dictRooms); //pass the topic, the message and the dictionary
       }
     });
   },
+
 stopMqtt: function (client) {
       client.end(true);
       console.log("connection closed");
     },
 
-co2Sense: function (msg) {
-    let jsonObj = JSON.parse(msg.toString());
-      
-      
+co2Sense: function (topic,msg,dictRooms) {
+//Room key from topic
+  const roomKey = topic.split("/").pop(); //keep the last part of the topic
+
+//Look up the mesh in the dictionary
+  const room = dictRooms.get(roomKey);
+  if (!room) {
+    console.log("No room mesh for key:", roomKey);
+    return;
+  }
+
+//Parse the message received
+  let jsonObj = JSON.parse(msg.toString());
+       
+///Create a D3 Function to change the colour of the model depending on the value received      
   const colorScaleFunction = d3
   .scaleThreshold()
   .domain([450, 525, 600, 675, 750, 850])
@@ -133,41 +166,18 @@ co2Sense: function (msg) {
     [255 / 255, 80 / 255, 51 / 255],   // Red-orange
     [255 / 255, 13 / 255, 13 / 255]    // Red
   ]);
-//Let's find the model of the surfaces
-let modelElement = document.querySelector("#_imreddSurfaces");
-      console.log(modelElement.object3D);
-//create an array with all the rooms/surfaces
-let rooms = document.querySelector("#_imreddSurfaces").object3D.children[0].children;
-console.log(rooms);
 
-//for each room, if the name start with suf_ create a new name (to macht the MQTT data)
-//ideally the MQTT message and the name of the room will match
-let roomCounter = 1;
-rooms.forEach((room) => {
-  if (room.name.startsWith("suf_")) {
-    let roomKey = `room${roomCounter}`;
-    console.log(room.name);
-  // if the MQTT message contains the name of the room
-  if (jsonObj[roomKey]) {
-    // Create a new material for the room
-    let newMaterial = room.material.clone();
-    newMaterial.color.fromArray(
-      colorScaleFunction(parseInt(jsonObj[roomKey].co2))
+// Clone the material of the room (all the rooms have the same material so they need to be clone to change the colour individually)
+  let newMaterial = room.material.clone();
+   newMaterial.color.fromArray(
+      colorScaleFunction(parseInt(jsonObj.co2)) //use the co2 to change the colour, other values, by adjousting the domain, can be used
     );
 
-    // Assign the new material to the room
-    newMaterial.clippingPlanes = [localPlane];
-    room.material = newMaterial;
-    //GLTF has a UserData field that we can fill with custom data.
-    room.userData.data=jsonObj[roomKey]
-
-  }
-    roomCounter++;
-  }
-});
+ newMaterial.clippingPlanes = [localPlane]; //clipping plane need to be added again
+    room.material = newMaterial; //apply the new material to the room
+    room.userData.data=jsonObj; //add the entire message to the userData field
         },
-  });
-
+});
 ```
 
 Before running this component we need to import the new function `colorScaleFunction` from the [D3js Library](https://d3js.org/), therefore we need to add it to the _head_ `index.html` just before the _MQTT_ one
