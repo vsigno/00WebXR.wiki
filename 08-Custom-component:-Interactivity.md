@@ -47,17 +47,24 @@ Then add the new component
           for (var interObj of intersects) {
             var onRightSide = localPlane.distanceToPoint(interObj.point) > 0;
             if (onRightSide) {
-              //if the object I click as name stzrting with suf_
+              //if the object I click as name starting with suf_
               if (interObj.object.name.startsWith("suf_")) {
               console.log(interObj.object.name);
+            
+            // Store the relevant data in component properties
+              this.selectedObject = interObj.object;
+              console.log(this.selectedObject.userData);
+              
+
+              if(!this.selectedObject.userData.data){
+                return}
 
               //open the drawer
               var Chkinput = document.getElementById("pure-toggle-right");
               Chkinput.click();
               drawerOpen = true;
 
-              // Store the relevant data in component properties
-              this.selectedObject = interObj.object;
+              
 
               //run the function below and pass the object selected data
               this.updateDrawer(this.selectedObject.userData.data);
@@ -78,6 +85,7 @@ Then add the new component
     updateDrawer: function (data) {
       document.getElementById("spaceId").innerHTML = `Space: ${this.selectedObject.name}`;
       document.getElementById("temperature").innerHTML = `Temperature: ${data.temperature}&deg;C`;
+      document.getElementById("humidity").innerHTML = `Humidity: ${data.humidity}%`;
       document.getElementById("co2").innerHTML = `CO<sub>2</sub>: ${data.co2} ppm`;
       document.getElementById("lights").innerHTML = `Light: ${data.light_on}`;
       document.getElementById("update").innerHTML = `Last Update: ${data.time}`;
