@@ -103,14 +103,13 @@ More complex geometries can be added to the scene using [GLTF model](https://www
 >[!NOTE]
 > _AFrame_ supports also _.FBX_, _.OBJ_ and _.DAE_ file formats, however, _.GLTF_, and its binary format _.GLB_, are more efficient formats to transmit digital models over the web. These formats can be compressed even more using [Draco](https://google.github.io/draco/)
 
-`a-scene` has an attribute _renderer_ that can be use to improve the final aspect of the scene, however, certain settings (e.g. _antialias_ or _physicallyCorrectLights_) might be too demanding on older hardware
+`a-scene` has an attribute _renderer_ that can be use to improve the final aspect of the scene, however, certain settings (e.g. _antialias_) might be too demanding on older hardware
 
 ```html
 <a-scene
   renderer="antialias: true;
     colorManagement: true;
-    logarithmicDepthBuffer:true;
-    physicallyCorrectLights: true;">
+    logarithmicDepthBuffer:true;">
 
 ```
 
