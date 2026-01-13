@@ -5,7 +5,6 @@ A custom component can be used to interact with the scene using the mouse cursor
   xr-mode-ui="enabled:false" 
   renderer="antialias: true;
     colorManagement: true;
-    physicallyCorrectLights: true;
     logarithmicDepthBuffer:true;" 
   webxr="overlayElement:#dom-overlay;"
   mqtt="inputConnect:#mqtt-connect; inputDisconnect:#mqtt-disconnect"
