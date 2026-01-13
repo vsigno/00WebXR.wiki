@@ -129,7 +129,7 @@ rooms.forEach((room) => {
   client.on("message", (topic, message) => {
       //Called each time a message is received
       console.log("Received message:", topic, message.toString());
-       if (topic.includes("personal/ucfnvsi/dabo/room")) {
+       if (topic.includes("TOPIC/TO/SUBSCRIBE")) { //no # here
           this.co2Sense(topic,message,dictRooms); //pass the topic, the message and the dictionary
       }
     });
